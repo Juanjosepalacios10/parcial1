@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} | Gestor de Eventos{% endblock %}
+
+{% block content %}
+  <h2>{{ event.title }}</h2>
+  <p class="muted">{{ event.date }} · {{ event.time }} • {{ event.location }} — {{ event.category }}</p>
+  <p>{{ event.description }}</p>
+
+  <p><strong>Cupo:</strong> {{ event.attendees|length }}/{{ event.max_attendees }}</p>
+
+  {% if event.attendees|length < event.max_attendees %}
+    <a class="btn" href="{{ url_for('register_event', slug=event.slug) }}">Registrarme</a>
+  {% else %}
+    <div class="alert warning">Cupo completo</div>
+  {% endif %}
+
+  {% if event.attendees %}
+    <h3>Asistentes</h3>
+    <ul>
+      {% for a in event.attendees %}
+        <li>{{ a.name }} — {{ a.email }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

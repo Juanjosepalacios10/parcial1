@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Crear evento | Gestor de Eventos{% endblock %}
+
+{% block content %}
+  <h2>Crear evento</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.title.label }} {{ form.title() }}
+      {% for e in form.title.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.description.label }} {{ form.description() }}
+      {% for e in form.description.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.date.label }} {{ form.date() }}
+      {% for e in form.date.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.time.label }} {{ form.time() }}
+      {% for e in form.time.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.location.label }} {{ form.location() }}
+      {% for e in form.location.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.category.label }} {{ form.category() }}
+      {% for e in form.category.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.max_attendees.label }} {{ form.max_attendees() }}
+      {% for e in form.max_attendees.errors %}<div class="muted">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      <label>{{ form.featured() }} {{ form.featured.label.text }}</label>
+    </div>
+    <button class="btn" type="submit">Guardar</button>
+  </form>
+{% endblock %}
